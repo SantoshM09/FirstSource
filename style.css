@@ -1,0 +1,11 @@
+.first_div{
+    background-color: lightblue;
+    display: flex;
+    align-items: center;
+    height: 50px;
+    
+}
+.title{
+    margin-left: 20px;
+    margin-right: 300px;
+}
