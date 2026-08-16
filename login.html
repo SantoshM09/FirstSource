@@ -55,29 +55,6 @@
         </div>
     </section>
 
-    <script>
-        // Redirect to home page
-        function redirectToHome() {
-            window.location.href = 'index.html';
-        }
-
-        // Handle form submission
-        document.getElementById('loginForm').addEventListener('submit', function(e) {
-            e.preventDefault();
-            
-            const email = document.getElementById('email').value;
-            const password = document.getElementById('password').value;
-
-            // Basic validation
-            if (email && password) {
-                // Show success message
-                alert('Login successful! Welcome to FirstSource.');
-                // Redirect to home or dashboard
-                window.location.href = 'index.html';
-            } else {
-                alert('Please fill in all fields.');
-            }
-        });
-    </script>
+    <script src="script.js"></script>
 </body>
 </html>
