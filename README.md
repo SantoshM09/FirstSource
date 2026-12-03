@@ -1,9 +1,8 @@
 
 <div align="center">
-
-<img src="./docs/images/banner.jpg" alt="FirstSource — Plan smarter. Stay focused." width="100%"/>
-
+  <img src="./banner.jpg" alt="FirstSource — Plan smarter. Stay focused." width="100%">
 </div>
+
 
 
 # FirstSource
