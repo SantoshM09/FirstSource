@@ -32,15 +32,6 @@ FirstSource helps users organize daily responsibilities, prioritize tasks and tr
 | Persistence | Browser localStorage retains tasks and preferences |
 | Responsive layout | Desktop and mobile layouts |
 
-## Design gallery
-
-These are the original project illustrations, not screenshots of a running application.
-
-| Dashboard concept | Scheduling concept |
-|---|---|
-| <img src="firstsource-login-dashboard.png" width="100%" alt="Dashboard artwork"> | <img src="firstsource-login-journey.png" width="100%" alt="Scheduling artwork"> |
-
-<img src="firstsource-login-tasks.png" width="100%" alt="Task management concept artwork" />
 
 ## Technology stack
 
