@@ -7,7 +7,7 @@
 
 # FirstSource
 
-**A personal scheduling and productivity workspace.**
+**A personal productivity workspace for tasks, projects, goals, and daily planning.**
 
 ![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white)
 ![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white)
@@ -25,15 +25,17 @@ FirstSource helps users organize daily responsibilities, prioritize tasks and tr
 
 | Feature | Description |
 |---|---|
-| Productivity dashboard | Due today, completed, upcoming and completion-rate metrics |
+| Productivity dashboard | Daily task groups, project overview, reminders and goal progress |
 | Task management | Create, edit, delete, complete and reopen tasks |
-| Scheduling | Dates, times, notes, priorities and Work, Personal, Learning and Health categories |
-| Search and filters | Search by title or category; filter and sort tasks |
-| Calendar | Seven-day planning preview with task indicators |
-| Planning assistant | Rule-based answers about tasks and priorities |
-| Reminders | In-page checks, browser notifications with permission, and optional sound |
+| Projects and goals | Create, edit and delete projects; track goal progress and link both to tasks |
+| Scheduling | Dates, times, notes, priorities, categories and a selectable, week-by-week calendar |
+| Search and filters | Search by task, category or project; filter and sort tasks |
+| Inbox and analytics | Review high-priority task updates and see completion/project summaries |
+| Planning assistant | Local, rule-based suggestions based on tasks and goals |
+| Reminders | Upcoming-task list, browser notifications, configurable lead time and optional sound |
+| Workspace and connections | Save a local workspace name and demo connection states for common apps |
 | Profile | Display name and reminder preferences |
-| Persistence | Browser localStorage retains tasks and preferences |
+| Persistence | Browser localStorage retains tasks, projects, goals and preferences |
 | Responsive layout | Desktop and mobile layouts |
 
 
@@ -45,7 +47,7 @@ FirstSource helps users organize daily responsibilities, prioritize tasks and tr
 | Styling | CSS3, Flexbox, Grid, media queries |
 | Application logic | Vanilla JavaScript |
 | Storage | localStorage |
-| Browser APIs | Notifications, Web Audio |
+| Browser APIs | Notifications, Web Audio, localStorage |
 | Future database | PostgreSQL schema supplied in `schema.sql` |
 
 ## Getting started
@@ -106,10 +108,9 @@ FirstSource/
 
 - Login is a demonstration, not secure authentication. Registration, password recovery and remember-me are not implemented; the dashboard is directly accessible.
 - Storage is browser-local and not isolated by account.
-- The assistant uses keyword matching, not an AI model.
-- Reminders require the page to remain active; the lead-time setting is stored but not applied by the reminder logic.
-- Date handling, calendar alignment, navigation state and cancelled edits need further testing and refinement.
-- JavaScript syntax check passed. Browser execution was attempted but blocked by the environment; interactive functionality and screenshots could not be verified here.
+- The assistant uses local keyword matching, not a hosted AI model.
+- App connection controls only store demo states in this browser; external calendar, chat and meeting services are not configured.
+- Reminders require the dashboard to remain open; browser notification permission may be required.
 
 ## Roadmap
 
