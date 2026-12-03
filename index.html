@@ -4,174 +4,99 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>FirstSource | Schedule your day</title>
+    <meta name="theme-color" content="#f7f6fc">
+    <title>FirstSource | Your productivity workspace</title>
     <link rel="stylesheet" href="style.css">
 </head>
 
-<body class="app-body">
-    <div class="app-shell">
-        <aside class="sidebar" id="sidebar">
-            <div class="brand"><span class="brand-mark">F</span><span>FirstSource</span></div>
+<body class="app-body workspace-body">
+    <div class="app-shell workspace-shell">
+        <aside class="sidebar workspace-sidebar" id="sidebar">
+            <a class="brand" href="#overview"><span class="brand-mark">F</span><span>FirstSource</span></a>
+            <button class="workspace-user" id="profileAvatar" aria-label="Open profile settings">
+                <span class="user-avatar">FS</span>
+                <span class="user-copy"><strong id="userName">there</strong><small>Personal workspace</small></span>
+                <span class="user-chevron">⌄</span>
+            </button>
             <nav class="side-nav" aria-label="Main navigation">
-                <a class="side-link active" data-view="overview" href="#overview"><span
-                        class="nav-icon">⌂</span>Overview</a>
-                <a class="side-link" data-view="schedule" href="#schedule"><span class="nav-icon">▦</span>My
-                    schedule</a>
-                <a class="side-link" data-view="today" href="#today"><span class="nav-icon">◷</span>Today</a>
+                <a class="side-link active" data-view="overview" href="#overview"><span class="nav-icon">⌂</span>Home</a>
+                <button class="side-link" id="sidebarAssistant"><span class="nav-icon">✦</span>Prodify AI</button>
+                <a class="side-link" data-view="tasks" href="#tasks"><span class="nav-icon">▤</span>My tasks<span class="nav-count" id="navTaskCount">0</span></a>
+                <a class="side-link" data-view="inbox" href="#inbox"><span class="nav-icon">▱</span>Inbox<span class="nav-count" id="inboxCount">0</span></a>
+                <a class="side-link" data-view="calendar" href="#calendar"><span class="nav-icon">▦</span>Calendar</a>
+                <a class="side-link" data-view="reports" href="#reports"><span class="nav-icon">▥</span>Reports &amp; Analytics</a>
             </nav>
+            <div class="sidebar-projects">
+                <div class="sidebar-section-heading"><span>My projects</span><button class="add-project-btn" id="addProjectBtn" aria-label="Add project">＋</button></div>
+                <div id="sidebarProjects" class="sidebar-project-list"></div>
+            </div>
             <div class="sidebar-bottom">
-                <div class="focus-card"><span class="focus-kicker">YOUR FOCUS</span><strong id="focusCount">0
-                        tasks</strong><span>planned this week</span>
-                    <div class="progress-track"><i id="focusProgress"></i></div>
-                </div>
+                <button class="settings-link" id="settingsBtn"><span>⚙</span> Settings</button>
+                <div class="focus-card"><span class="focus-kicker">YOUR FOCUS</span><strong id="focusCount">0 tasks</strong><span>planned this week</span><div class="progress-track"><i id="focusProgress"></i></div></div>
                 <button class="logout-btn" id="logoutBtn"><span>↪</span> Log out</button>
             </div>
         </aside>
 
-        <main class="main-content" id="dashboard">
-            <header class="topbar">
+        <main class="main-content workspace-main" id="dashboard">
+            <header class="topbar workspace-topbar">
                 <button class="menu-toggle" id="menuToggle" aria-label="Open menu">☰</button>
-                <div>
-                    <p class="eyebrow" id="viewEyebrow">PERSONAL WORKSPACE</p>
-                    <h1>Good morning, <span id="userName">there</span>.</h1>
-                </div>
-                <div class="top-actions"><label class="search-box"><span>⌕</span><input id="searchInput" type="search"
-                            placeholder="Search tasks"></label><button class="avatar" id="profileAvatar"
-                        aria-label="Open profile">FS</button></div>
+                <div class="workspace-heading"><p class="eyebrow" id="viewEyebrow">MONDAY, JULY 7</p><h1>Hello, <span id="greetingName">there</span></h1></div>
+                <div class="top-actions"><label class="search-box"><span>⌕</span><input id="searchInput" type="search" placeholder="Search tasks"></label><button class="top-avatar" id="topProfileBtn" aria-label="Open profile settings">FS</button></div>
             </header>
 
-            <section class="welcome-row" id="today">
-                <div>
-                    <p class="date-label" id="currentDate"></p>
-                    <h2>Make today count.</h2>
-                    <p class="muted">A clear plan turns busy hours into meaningful progress.</p>
-                </div>
-                <button class="primary-btn" id="openTaskBtn"><span>＋</span> Add task</button>
+            <section class="welcome-row workspace-welcome" id="overview">
+                <div><h2>How can I help you today?</h2><p class="muted" id="welcomeSubtext">Your plans, projects, and priorities — all in one place.</p></div>
+                <div class="quick-actions"><button class="quick-action ai-action" id="askAiBtn">✦ Ask AI</button><button class="quick-action" id="updatesBtn">Get tasks updates</button><button class="quick-action" id="createWorkspaceBtn">Create workspace</button><button class="quick-action" id="connectAppsBtn">Connect apps</button><button class="primary-btn compact-add" id="openTaskBtn"><span>＋</span> Add task</button></div>
             </section>
 
-            <section class="stats-grid" aria-label="Schedule summary">
-                <article class="stat-card"><span class="stat-icon blue">◷</span>
-                    <div><strong id="todayCount">0</strong><span>Due today</span></div>
-                </article>
-                <article class="stat-card"><span class="stat-icon violet">✓</span>
-                    <div><strong id="completedCount">0</strong><span>Completed</span></div>
-                </article>
-                <article class="stat-card"><span class="stat-icon peach">!</span>
-                    <div><strong id="upcomingCount">0</strong><span>Upcoming</span></div>
-                </article>
-                <article class="stat-card"><span class="stat-icon mint">↗</span>
-                    <div><strong id="completionRate">0%</strong><span>Completion rate</span></div>
-                </article>
+            <section class="workspace-grid">
+                <div class="workspace-left">
+                    <section class="panel task-panel" id="tasks">
+                        <div class="panel-heading"><div class="section-title"><span class="section-icon">▤</span><div><h2>My Tasks</h2><p class="muted">Stay on top of what matters.</p></div></div><div class="panel-tools"><select id="sortSelect" aria-label="Sort tasks"><option value="date">Due date</option><option value="priority">Priority</option><option value="created">Recently added</option></select><button class="icon-btn" id="clearCompletedBtn" title="Clear completed tasks">⌫</button></div></div>
+                        <div class="schedule-toolbar"><div class="filter-tabs" role="tablist" aria-label="Filter tasks"><button class="filter-tab active" data-filter="all">All tasks</button><button class="filter-tab" data-filter="today">Today</button><button class="filter-tab" data-filter="upcoming">Upcoming</button><button class="filter-tab" data-filter="completed">Done</button></div></div>
+                        <div class="task-list" id="taskList"></div>
+                        <div class="empty-state" id="emptyState" hidden><div class="empty-icon">✓</div><h3>Your schedule is clear</h3><p>Add a task to give your day some direction.</p><button class="text-btn" id="emptyAddBtn">Create your first task</button></div>
+                    </section>
+                    <section class="panel goals-panel" id="goals">
+                        <div class="panel-heading"><div class="section-title"><span class="section-icon goal-icon">◉</span><div><h2>My Goals</h2><p class="muted">Small steps add up to big progress.</p></div></div><button class="text-btn add-goal-btn" id="addGoalBtn">＋ Add goal</button></div>
+                        <div class="goal-list" id="goalList"></div>
+                    </section>
+                </div>
+
+                <div class="workspace-right">
+                    <section class="panel projects-panel" id="projects">
+                        <div class="panel-heading"><div class="section-title"><span class="section-icon project-icon">▦</span><div><h2>Projects</h2><p class="muted">Your work, organized.</p></div></div><button class="text-btn" id="projectsAddInline">＋ Add</button></div>
+                        <div class="project-grid" id="projectGrid"></div>
+                    </section>
+                    <section class="panel calendar-panel" id="calendar">
+                        <div class="panel-heading"><div class="section-title"><span class="section-icon calendar-icon">▦</span><div><h2>Calendar</h2><p class="muted" id="calendarMonth"></p></div></div><div class="calendar-controls"><button class="icon-btn" id="prevWeekBtn" aria-label="Previous week">‹</button><button class="icon-btn" id="nextWeekBtn" aria-label="Next week">›</button></div></div>
+                        <div class="week-calendar" id="miniCalendar"></div>
+                        <div class="calendar-event" id="calendarEvent"></div>
+                    </section>
+                    <section class="panel reminders-panel" id="reminders">
+                        <div class="panel-heading"><div class="section-title"><span class="section-icon reminder-icon">◷</span><div><h2>Reminders</h2><p class="muted">Your upcoming nudges</p></div></div><button class="text-btn" id="addReminderBtn">＋ Add</button></div>
+                        <div class="reminder-list" id="reminderList"></div>
+                    </section>
+                </div>
             </section>
 
-            <section class="content-grid" id="schedule">
-                <div class="schedule-panel panel">
-                    <div class="panel-heading">
-                        <div>
-                            <h2>My schedule</h2>
-                            <p class="muted">Keep your priorities moving forward.</p>
-                        </div><button class="icon-btn" id="clearCompletedBtn" title="Clear completed tasks">⌫</button>
-                    </div>
-                    <div class="schedule-toolbar">
-                        <div class="filter-tabs" role="tablist"><button class="filter-tab active"
-                                data-filter="all">All</button><button class="filter-tab"
-                                data-filter="today">Today</button><button class="filter-tab"
-                                data-filter="upcoming">Upcoming</button><button class="filter-tab"
-                                data-filter="completed">Done</button></div><select id="sortSelect"
-                            aria-label="Sort tasks">
-                            <option value="date">Sort by date</option>
-                            <option value="priority">Sort by priority</option>
-                            <option value="created">Recently added</option>
-                        </select>
-                    </div>
-                    <div class="task-list" id="taskList"></div>
-                    <div class="empty-state" id="emptyState" hidden>
-                        <div class="empty-icon">✓</div>
-                        <h3>Your schedule is clear</h3>
-                        <p>Add a task to give your day some direction.</p><button class="text-btn"
-                            id="emptyAddBtn">Create your first task</button>
-                    </div>
-                </div>
-                <aside class="right-column">
-                    <div class="calendar-panel panel">
-                        <div class="panel-heading">
-                            <div>
-                                <h2>Plan ahead</h2>
-                                <p class="muted">Today and the next six days</p>
-                            </div><span class="calendar-dot"></span>
-                        </div>
-                        <div class="mini-calendar" id="miniCalendar"></div>
-                    </div>
-                    <div class="tip-card"><span class="tip-label">A SMALL REMINDER</span>
-                        <h3>Progress beats perfect planning.</h3>
-                        <p>Choose one important task and give it your full attention.</p>
-                    </div>
-                </aside>
-            </section>
+            <section class="panel secondary-panel" id="inbox" hidden><div class="panel-heading"><div><h2>Inbox</h2><p class="muted">Important tasks and recent updates.</p></div><button class="text-btn" id="markInboxReadBtn">Mark all reviewed</button></div><div id="inboxList" class="inbox-list"></div></section>
+            <section class="panel secondary-panel" id="reports" hidden><div class="panel-heading"><div><h2>Reports &amp; Analytics</h2><p class="muted">A snapshot of your progress.</p></div><span class="report-date" id="reportDate"></span></div><div class="report-stats" id="reportStats"></div><div class="report-breakdown" id="reportBreakdown"></div></section>
+            <section class="workspace-promo"><div><span>✦ FIRSTSOURCE AI</span><h2>Make room for your best work.</h2><p>Get a quick, private planning suggestion based on the tasks in this workspace.</p></div><button class="quick-action ai-action" id="promoAskAi">Ask the assistant&nbsp; →</button></section>
         </main>
     </div>
 
-    <div class="modal-backdrop" id="taskModal" hidden>
-        <section class="task-modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><button
-                class="close-btn" id="closeTaskBtn" aria-label="Close">×</button>
-            <p class="eyebrow">NEW SCHEDULED TASK</p>
-            <h2 id="modalTitle">What needs your attention?</h2>
-            <form id="taskForm"><label>Task name<input id="taskTitle" required maxlength="80"
-                        placeholder="e.g. Prepare project brief"></label>
-                <div class="form-row"><label>Date<input id="taskDate" type="date" required></label><label>Time<input
-                            id="taskTime" type="time"></label></div>
-                <div class="form-row"><label>Priority<select id="taskPriority">
-                            <option value="high">High</option>
-                            <option value="medium" selected>Medium</option>
-                            <option value="low">Low</option>
-                        </select></label><label>Category<select id="taskCategory">
-                            <option>Work</option>
-                            <option>Personal</option>
-                            <option>Learning</option>
-                            <option>Health</option>
-                        </select></label></div><label>Notes <span class="optional">Optional</span><textarea
-                        id="taskNotes" rows="3" maxlength="180"
-                        placeholder="Add a little context..."></textarea></label>
-                <div class="modal-actions"><button type="button" class="secondary-btn"
-                        id="cancelTaskBtn">Cancel</button><button type="submit" class="primary-btn">Save task</button>
-                </div>
-            </form>
-        </section>
-    </div>
-    <div class="modal-backdrop" id="profileModal" hidden>
-        <section class="task-modal profile-modal" role="dialog" aria-modal="true"><button class="close-btn"
-                id="closeProfileBtn" aria-label="Close">×</button>
-            <p class="eyebrow">YOUR PROFILE</p>
-            <h2>Personal settings</h2>
-            <form id="profileForm"><label>Display name<input id="profileName" maxlength="40"
-                        required></label><label>Email address<input id="profileEmail" type="email" readonly></label>
-                <div class="settings-box"><strong>Scheduling settings</strong><label class="setting-line"><input
-                            id="notificationsEnabled" type="checkbox"> Task reminders</label><label
-                        class="setting-line"><input id="soundEnabled" type="checkbox"> Reminder
-                        sound</label><label>Reminder lead time<select id="reminderLead">
-                            <option value="0">At task time</option>
-                            <option value="5">5 minutes before</option>
-                            <option value="15">15 minutes before</option>
-                        </select></label></div>
-                <div class="modal-actions"><button type="button" class="secondary-btn"
-                        id="cancelProfileBtn">Cancel</button><button type="submit" class="primary-btn">Save
-                        settings</button></div>
-            </form>
-        </section>
-    </div>
-    <section class="assistant-panel" id="assistantPanel" hidden>
-        <div class="assistant-heading">
-            <div><span class="eyebrow">FIRSTSOURCE ASSISTANT</span>
-                <h2>Plan with me</h2>
-            </div><button class="close-btn" id="closeAssistantBtn" aria-label="Close assistant">×</button>
-        </div>
-        <div class="chat-log" id="chatLog">
-            <div class="bot-message">Ask me about your schedule, priorities, or how to plan your day.</div>
-        </div>
-        <form class="chat-form" id="chatForm"><input id="chatInput" placeholder="Ask a planning question..."
-                autocomplete="off"><button class="primary-btn" type="submit">Send</button></form>
-    </section><button class="assistant-launcher" id="assistantLauncher" aria-label="Open planning assistant">✦</button>
-    <div class="toast" id="toast" role="status"></div>
+    <div class="modal-backdrop" id="taskModal" hidden><section class="task-modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><button class="close-btn" id="closeTaskBtn" aria-label="Close">×</button><p class="eyebrow">YOUR WORKSPACE</p><h2 id="modalTitle">What needs your attention?</h2>
+        <form id="taskForm"><label>Task name<input id="taskTitle" required maxlength="80" placeholder="e.g. Prepare project brief"></label><div class="form-row"><label>Date<input id="taskDate" type="date" required></label><label>Time<input id="taskTime" type="time"></label></div><div class="form-row"><label>Priority<select id="taskPriority"><option value="high">High</option><option value="medium" selected>Medium</option><option value="low">Low</option></select></label><label>Category<select id="taskCategory"><option>Work</option><option>Personal</option><option>Learning</option><option>Health</option></select></label></div><label>Project<select id="taskProject"></select></label><label>Notes <span class="optional">Optional</span><textarea id="taskNotes" rows="3" maxlength="180" placeholder="Add a little context..."></textarea></label><div class="modal-actions"><button type="button" class="secondary-btn" id="cancelTaskBtn">Cancel</button><button type="submit" class="primary-btn">Save task</button></div></form>
+    </section></div>
+    <div class="modal-backdrop" id="profileModal" hidden><section class="task-modal profile-modal" role="dialog" aria-modal="true"><button class="close-btn" id="closeProfileBtn" aria-label="Close">×</button><p class="eyebrow">YOUR PROFILE</p><h2>Personal settings</h2><form id="profileForm"><label>Display name<input id="profileName" maxlength="40" required></label><label>Email address<input id="profileEmail" type="email" readonly></label><div class="settings-box"><strong>Scheduling settings</strong><label class="setting-line"><input id="notificationsEnabled" type="checkbox"> Task reminders</label><label class="setting-line"><input id="soundEnabled" type="checkbox"> Reminder sound</label><label>Reminder lead time<select id="reminderLead"><option value="0">At task time</option><option value="5">5 minutes before</option><option value="15">15 minutes before</option></select></label></div><div class="modal-actions"><button type="button" class="secondary-btn" id="cancelProfileBtn">Cancel</button><button type="submit" class="primary-btn">Save settings</button></div></form></section></div>
+    <div class="modal-backdrop" id="projectModal" hidden><section class="task-modal" role="dialog" aria-modal="true" aria-labelledby="projectModalTitle"><button class="close-btn" data-close-modal="projectModal" aria-label="Close">×</button><p class="eyebrow">PROJECTS</p><h2 id="projectModalTitle">Create a project</h2><form id="projectForm"><label>Project name<input id="projectName" maxlength="48" required placeholder="e.g. Website refresh"></label><label>Project color<select id="projectColor"><option value="violet">Violet</option><option value="teal">Teal</option><option value="blue">Blue</option><option value="orange">Orange</option></select></label><div class="modal-actions"><button type="button" class="secondary-btn" data-close-modal="projectModal">Cancel</button><button type="submit" class="primary-btn">Save project</button></div></form></section></div>
+    <div class="modal-backdrop" id="goalModal" hidden><section class="task-modal" role="dialog" aria-modal="true" aria-labelledby="goalModalTitle"><button class="close-btn" data-close-modal="goalModal" aria-label="Close">×</button><p class="eyebrow">GOAL TRACKER</p><h2 id="goalModalTitle">Add a goal</h2><form id="goalForm"><label>Goal<input id="goalName" maxlength="90" required placeholder="e.g. Finish the project proposal"></label><label>Progress <span id="goalProgressLabel">0%</span><input id="goalProgress" type="range" min="0" max="100" step="1" value="0"></label><label>Project<select id="goalProject"></select></label><div class="modal-actions"><button type="button" class="secondary-btn" data-close-modal="goalModal">Cancel</button><button type="submit" class="primary-btn">Save goal</button></div></form></section></div>
+    <div class="modal-backdrop" id="workspaceModal" hidden><section class="task-modal" role="dialog" aria-modal="true" aria-labelledby="workspaceModalTitle"><button class="close-btn" data-close-modal="workspaceModal" aria-label="Close">×</button><p class="eyebrow">NEW WORKSPACE</p><h2 id="workspaceModalTitle">Create a workspace</h2><form id="workspaceForm"><label>Workspace name<input id="workspaceName" maxlength="48" required placeholder="e.g. Design team"></label><p class="form-note">Workspaces are saved in this browser for this demo.</p><div class="modal-actions"><button type="button" class="secondary-btn" data-close-modal="workspaceModal">Cancel</button><button type="submit" class="primary-btn">Create workspace</button></div></form></section></div>
+    <div class="modal-backdrop" id="connectModal" hidden><section class="task-modal" role="dialog" aria-modal="true" aria-labelledby="connectModalTitle"><button class="close-btn" data-close-modal="connectModal" aria-label="Close">×</button><p class="eyebrow">APP CONNECTIONS</p><h2 id="connectModalTitle">Connect your apps</h2><p class="form-note connection-note">Demo mode: connection states are saved in this browser. Live calendar sync is not configured.</p><div class="connection-list" id="connectionList"></div><div class="modal-actions"><button type="button" class="secondary-btn" data-close-modal="connectModal">Done</button></div></section></div>
+
+    <section class="assistant-panel" id="assistantPanel" hidden><div class="assistant-heading"><div><span class="eyebrow">FIRSTSOURCE ASSISTANT</span><h2>Plan with me</h2></div><button class="close-btn" id="closeAssistantBtn" aria-label="Close assistant">×</button></div><div class="chat-log" id="chatLog"><div class="bot-message">Ask me about your schedule, priorities, or how to plan your day.</div></div><form class="chat-form" id="chatForm"><input id="chatInput" placeholder="Ask a planning question..." autocomplete="off"><button class="primary-btn" type="submit">Send</button></form></section>
+    <button class="assistant-launcher" id="assistantLauncher" aria-label="Open planning assistant">✦</button><div class="toast" id="toast" role="status"></div>
     <script src="script.js"></script>
 </body>
 
