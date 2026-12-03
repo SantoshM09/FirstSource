@@ -170,8 +170,8 @@ function setupDashboard() {
     renderTasks(tasks, currentFilter, '', 'date');
 }
 
-document.addEventListener('DOMContentLoaded', function() {
+document.addEventListener('DOMContentLoaded', function () {
     if (document.getElementById('taskList')) { setupDashboard(); setupReminders(); }
     const loginForm = document.getElementById('loginForm');
-    if (loginForm) loginForm.addEventListener('submit', function(event) { event.preventDefault(); const email = document.getElementById('email').value; const password = document.getElementById('password').value; if (email && password) { localStorage.setItem('firstSourceLoggedIn', 'true'); localStorage.setItem('firstSourceUser', email.split('@')[0]); localStorage.setItem('firstSourceEmail', email); window.location.href = 'index.html'; } });
+    if (loginForm) loginForm.addEventListener('submit', function (event) { event.preventDefault(); const email = document.getElementById('email').value; const password = document.getElementById('password').value; if (email && password) { localStorage.setItem('firstSourceLoggedIn', 'true'); localStorage.setItem('firstSourceUser', email.split('@')[0]); localStorage.setItem('firstSourceEmail', email); window.location.href = 'index.html'; } });
 });
